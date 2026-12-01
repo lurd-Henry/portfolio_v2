@@ -1,1 +1,162 @@
-const detail=document.getElementById('detail');const id=new URLSearchParams(location.search).get('id');const p=PROJECTS.find(x=>x.id===id)||PROJECTS[0];document.title=`${p.title} — Henry`;detail.innerHTML=`<section class="container case-hero"><div class="eyebrow"><span class="dot"></span>${p.label} / ${p.year}</div><div class="case-title"><div><h1>${p.title}</h1><p>${p.description}</p></div><aside><div><span>ROLE</span><b>${p.role}</b></div><div><span>STATUS</span><b>${p.status}</b></div><div><span>STACK</span><b>${p.stack.join(' · ')}</b></div></aside></div></section><section class="container case-cover"><div class="case-image"><img src="${p.image}" alt="${p.title}" onerror="this.style.display='none'"><div class="case-placeholder"><strong>${p.title}</strong><small>REPLACE WITH YOUR PROJECT COVER</small></div></div></section><section class="container case-body"><div><div class="eyebrow">THE PROJECT</div><h2>Building something<br><em>useful and clear.</em></h2></div><div><p>${p.overview}</p><div class="features">${p.features.map((x,i)=>`<div><span>0${i+1}</span><b>${x}</b></div>`).join('')}</div></div></section><section class="container gallery">${p.screenshots.map((s,i)=>`<figure class="shot ${i===0?'large':''}"><img src="${s}" alt="${p.title} screenshot ${i+1}" onerror="this.style.display='none'"><div><b>SCREENSHOT ${String(i+1).padStart(2,'0')}</b><small>Add ${s}</small></div></figure>`).join('')}</section><section class="next"><div class="container next-inner"><div><div class="eyebrow light">NEXT STEP</div><h2>Keep exploring.</h2></div><a class="pill red" href="projects.html">Back to projects ↗</a></div></section>`;
+
+const projects = [
+  {
+    id: "lagos-legend",
+    title: "Lagos Legend",
+    category: "Full-stack",
+    type: "Game Development",
+    year: "2026",
+    status: "In Development",
+    featured: true,
+    cover: "assets/images/lagos-legend/cover.jpg",
+    description:
+      "An ambitious open-world Nigerian life simulation game where players can explore Lagos, build their lives, work, own properties, interact with others and experience a virtual Nigerian city.",
+    overview:
+      "Lagos Legend is an open-world life simulation project designed around the Nigerian experience. The goal is to build an immersive digital city with functional locations, interactive systems, player progression and multiplayer possibilities.",
+    role: "Game Developer / Full-stack Developer",
+    stack: ["JavaScript", "Three.js", "CSS3", "Node.js", "Express.js"],
+    features: [
+      "Interactive 3D open-world environment",
+      "Character creation and player progression",
+      "Virtual economy and currency system",
+      "Hunger and survival mechanics",
+      "Interactive locations and buildings",
+      "Future multiplayer functionality"
+    ],
+    screenshots: [
+      "assets/images/lagos-legend/01.jpg",
+      "assets/images/lagos-legend/02.jpg",
+      "assets/images/lagos-legend/03.jpg"
+    ],
+    live: "https://lagoslegend.onrender.app/",
+    github: "https://github.com/lurd-Henry/Lagos_Legend"
+  },
+
+  {
+    id: "moregains",
+    title: "Moregains Services",
+    category: "Full-stack",
+    type: "Financial Technology",
+    year: "2026",
+    status: "In Development",
+    featured: true,
+    cover: "assets/images/moregains/cover.jpg",
+    description:
+      "A microfinance platform designed to connect customers, district agents and administrators through a structured loan application and management system.",
+    overview:
+      "Moregains Services is a financial services platform focused on simplifying customer onboarding, loan applications, agent operations and administrative review. The platform is being developed with a React frontend and Node.js backend.",
+    role: "Full-stack Developer",
+    stack: ["React.js", "Node.js", "Express.js", "PostgreSQL", "CSS3"],
+    features: [
+      "Customer registration and authentication",
+      "Loan application workflow",
+      "Agent account management",
+      "Customer verification workflow",
+      "Administrative dashboard",
+      "Role-based access control"
+    ],
+    screenshots: [
+      "assets/images/moregains/01.jpg",
+      "assets/images/moregains/02.jpg",
+      "assets/images/moregains/03.jpg"
+    ],
+    live: "https://moregains-services.onrender.com",
+    github: "https://github.com/lurd-Henry/moregains-services"
+  },
+
+  {
+    id: "debbie-stitches",
+    title: "Debbie Stitches",
+    category: "Full-stack",
+    type: "Fashion / E-commerce",
+    year: "2026",
+    status: "Development",
+    featured: true,
+    cover: "assets/images/debbie-stitches/cover.jpg",
+    description:
+      "A fashion business website designed to showcase clothing collections, present the brand and provide an online shopping experience.",
+    overview:
+      "Debbie Stitches is a fashion website built to give a clothing brand a polished digital presence. The project combines a responsive frontend with a PHP and MySQL backend for dynamic functionality.",
+    role: "Web Developer",
+    stack: ["HTML5", "CSS3", "JavaScript", "PHP", "MySQL"],
+    features: [
+      "Responsive fashion storefront",
+      "Product presentation and collections",
+      "Dynamic product management",
+      "Shopping cart functionality",
+      "Payment integration preparation",
+      "Brand-focused visual design"
+    ],
+    screenshots: [
+      "assets/images/debbie-stitches/01.jpg",
+      "assets/images/debbie-stitches/02.jpg",
+      "assets/images/debbie-stitches/03.jpg"
+    ],
+    live: "https://debbiewears.com.ng",
+    github: "https://github.com/lurd-henry/debbie-stitches"
+  },
+
+  {
+    id: "kwiqeat",
+    title: "kwiqEat",
+    category: "Full-stack", 
+    category: "Frontend",
+    type: "Food Delivery",
+    year: "2026",
+    status: "Completed",
+    featured: true,
+    cover: "assets/images/kwiqeat/cover.jpg",
+    description:
+      "A modern food delivery web application concept focused on making food discovery, ordering and cart management simple and enjoyable.",
+    overview:
+      "kwiqEat is a food delivery interface inspired by modern Nigerian food delivery platforms. It features food categories, product displays, cart interactions and a streamlined ordering experience.",
+    role: "Frontend Developer",
+    stack: ["HTML5", "CSS3", "JavaScript"],
+    features: [
+      "Food discovery interface",
+      "Interactive product cards",
+      "Shopping cart functionality",
+      "Delivery and service fee calculations",
+      "Responsive mobile-first layout",
+      "Modern orange-themed interface"
+    ],
+    screenshots: [
+      "assets/images/kwiqeat/01.jpg",
+      "assets/images/kwiqeat/02.jpg",
+      "assets/images/kwiqeat/03.jpg"
+    ],
+    live: "https://kwiqeat.onrender.com",
+    github: "https://github.com/lurd-Henry/kwiqEat"
+  },
+
+  {
+    id: "eKiosk",
+    title: "eKiosk",
+    category: "Full-stack",
+    type: "E-commerce",
+    year: "2026",
+    status: "Selected Works",
+    featured: true,
+    cover: "assets/images/ekiosk/cover.jpg",
+    description:
+      "A curated collection of visual designs, brand graphics, promotional artwork and creative experiments.",
+    overview:
+      "This collection showcases my approach to visual communication, composition, typography and digital design. Each piece is created to communicate an idea while maintaining a distinctive visual identity.",
+    role: "Graphic Designer",
+    stack: ["Node.js", "React.js", "Express.js", "Javascript", "PostgreSQL", "CSS"],
+    features: [
+      "Promotional graphics",
+      "Brand identity concepts",
+      "Social media designs",
+      "Typography and layout design",
+      "Creative visual experiments"
+    ],
+    screenshots: [
+      "assets/images/ekiosk/01.jpg",
+      "assets/images/ekiosk/02.jpg",
+      "assets/images/ekiosk/03.jpg"
+    ],
+    live: "",
+    github: "https://github.com/lurd-henry/ekiosk"
+  }
+];
