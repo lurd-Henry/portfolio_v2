@@ -24,9 +24,9 @@ const projects = [
       "Future multiplayer functionality"
     ],
     screenshots: [
-      "assets/images/lagos-legend/01.jpg",
-      "assets/images/lagos-legend/02.jpg",
-      "assets/images/lagos-legend/03.jpg"
+      "assets/images/lagos-legend/01.png",
+      "assets/images/lagos-legend/02.png",
+      "assets/images/lagos-legend/03.png"
     ],
     live: "https://lagoslegend.onrender.app/",
     github: "https://github.com/lurd-Henry/Lagos_Legend"
@@ -56,9 +56,9 @@ const projects = [
       "Role-based access control"
     ],
     screenshots: [
-      "assets/images/moregains/01.jpg",
-      "assets/images/moregains/02.jpg",
-      "assets/images/moregains/03.jpg"
+      "assets/images/moregains/01.png",
+      "assets/images/moregains/02.png",
+      "assets/images/moregains/03.png"
     ],
     live: "https://moregains-services.onrender.com",
     github: "https://github.com/lurd-Henry/moregains-services"
@@ -88,9 +88,9 @@ const projects = [
       "Brand-focused visual design"
     ],
     screenshots: [
-      "assets/images/debbie-stitches/01.jpg",
-      "assets/images/debbie-stitches/02.jpg",
-      "assets/images/debbie-stitches/03.jpg"
+      "assets/images/debbie-stitches/01.png",
+      "assets/images/debbie-stitches/02.png",
+      "assets/images/debbie-stitches/03.png"
     ],
     live: "https://debbiewears.com.ng",
     github: "https://github.com/lurd-henry/debbie-stitches"
@@ -121,9 +121,9 @@ const projects = [
       "Modern orange-themed interface"
     ],
     screenshots: [
-      "assets/images/kwiqeat/01.jpg",
-      "assets/images/kwiqeat/02.jpg",
-      "assets/images/kwiqeat/03.jpg"
+      "assets/images/kwiqeat/01.png",
+      "assets/images/kwiqeat/02.png",
+      "assets/images/kwiqeat/03.png"
     ],
     live: "https://kwiqeat.onrender.com",
     github: "https://github.com/lurd-Henry/kwiqEat"
@@ -152,9 +152,9 @@ const projects = [
       "Creative visual experiments"
     ],
     screenshots: [
-      "assets/images/ekiosk/01.jpg",
-      "assets/images/ekiosk/02.jpg",
-      "assets/images/ekiosk/03.jpg"
+      "assets/images/ekiosk/01.png",
+      "assets/images/ekiosk/02.png",
+      "assets/images/ekiosk/03.png"
     ],
     live: "",
     github: "https://github.com/lurd-henry/ekiosk"
