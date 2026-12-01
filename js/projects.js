@@ -93,14 +93,13 @@ const projects = [
       "assets/images/debbie-stitches/03.png"
     ],
     live: "https://debbiewears.com.ng",
-    github: "https://github.com/lurd-henry/debbie-stitches"
+    github: "https://github.com/lurd-Henry/debbie-stitches"
   },
 
   {
     id: "kwiqeat",
     title: "kwiqEat",
     category: "Full-stack", 
-    category: "Frontend",
     type: "Food Delivery",
     year: "2026",
     status: "Completed",
@@ -139,24 +138,26 @@ const projects = [
     featured: true,
     cover: "assets/images/ekiosk/cover.jpg",
     description:
-      "A curated collection of visual designs, brand graphics, promotional artwork and creative experiments.",
-    overview:
-      "This collection showcases my approach to visual communication, composition, typography and digital design. Each piece is created to communicate an idea while maintaining a distinctive visual identity.",
-    role: "Graphic Designer",
+  "A modern online marketplace designed to bring buyers and sellers together through a scalable, user-friendly shopping experience.",
+
+overview:
+  "eKiosk is a general-purpose e-commerce marketplace built with Next.js and Firebase. The project focuses on product discovery, scalable product management and a seamless shopping experience.",
+    role: "Full-stack Developer",
     stack: ["Node.js", "React.js", "Express.js", "Javascript", "PostgreSQL", "CSS"],
-    features: [
-      "Promotional graphics",
-      "Brand identity concepts",
-      "Social media designs",
-      "Typography and layout design",
-      "Creative visual experiments"
-    ],
+   features: [
+  "Product discovery and browsing",
+  "Dynamic product listings",
+  "Firebase-powered backend",
+  "Responsive shopping interface",
+  "Marketplace architecture",
+  "Scalable product management"
+],
     screenshots: [
       "assets/images/ekiosk/01.png",
       "assets/images/ekiosk/02.png",
       "assets/images/ekiosk/03.png"
     ],
     live: "",
-    github: "https://github.com/lurd-henry/ekiosk"
+    github: "https://github.com/lurd-Henry/ekiosk"
   }
 ];
