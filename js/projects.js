@@ -161,3 +161,5 @@ overview:
     github: "https://github.com/lurd-Henry/ekiosk"
   }
 ];
+console.log("Projects loaded successfully!");
+console.log(projects);
