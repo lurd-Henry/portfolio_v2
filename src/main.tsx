@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { profile, projects, technologies, liveLink, type Project } from './data'
+import { profile, projects, technologyGroups, liveLink, type Project } from './data'
+import { TechIcon } from './TechIcon'
 import './styles.css'
+import './theme.css'
 
 type IconName = 'arrow' | 'external' | 'window' | 'code' | 'menu' | 'close' | 'mail' | 'pin' | 'back' | 'layers' | 'check'
 const paths: Record<IconName, React.ReactNode> = {
@@ -21,7 +23,7 @@ function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>
 }
 function Brand() {
-  return <a className="brand" href="#/" aria-label={`${profile.name} home`} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><span className="brand-mark"><Icon name="code" size={23}/></span><span>{profile.name}<b>.</b></span></a>
+  return <a className="brand" href="#/" aria-label={`${profile.name} home`} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><span className="brand-mark">hb.</span><span>{profile.name}</span></a>
 }
 function Header() {
   const [open, setOpen] = useState(false)
@@ -35,13 +37,14 @@ function Header() {
   return <header className="site-header"><div className="header-inner"><Brand/>
     <button className="menu-toggle" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} onClick={() => setOpen(!open)}><Icon name={open ? 'close' : 'menu'}/></button>
     <nav className={open ? 'nav open' : 'nav'} aria-label="Main navigation">
-      {['About', 'Stack', 'Projects', 'Contact'].map(item => <button key={item} onClick={() => go(item.toLowerCase())}>{item}</button>)}
+      {['Work', 'About', 'Contact'].map(item => <button key={item} onClick={() => go(item === 'Work' ? 'projects' : item.toLowerCase())}>{item}</button>)}
     </nav>
     <button className="header-contact" onClick={() => go('contact')}>Get in touch <Icon name="external" size={16}/></button>
   </div></header>
 }
 function CodeArt() {
   return <div className="code-art" aria-hidden="true">
+    <span className="art-caption">01 / BUILD MODE</span><span className="art-glyph">&lt;/&gt;</span>
     <div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="orbit orbit-three"/>
     <span className="art-cross cross-one">+</span><span className="art-cross cross-two">+</span>
     <div className="code-window">
@@ -55,28 +58,31 @@ function CodeArt() {
         <div><em>06</em>{'}'};</div>
       </div>
     </div>
-    <div className="art-badge"><Icon name="code" size={22}/></div>
+    <span className="art-footer">FIG. 01 &nbsp;/&nbsp; THE STACK IN MOTION</span>
   </div>
 }
 function Hero() {
-  return <section className="hero" id="about">
+  return <section className="hero" id="home">
     <div className="hero-main"><div className="hero-copy">
-      <div className="eyebrow"><span className="eyebrow-line"/> FULL STACK DEVELOPER</div>
-      <h1>Hi, I’m {profile.firstName}.<br/>I build for the web<span>.</span></h1>
+      <div className="availability"><span className="status-dot"/>{profile.availability}</div>
+      <div className="eyebrow">HEY, I’M {profile.name.toUpperCase()}</div>
+      <h1>Full-stack<br/><span>developer.</span></h1>
       <p>{profile.bio}</p>
-      <div className="hero-actions"><a className="primary-button" href="#projects" onClick={e => { e.preventDefault(); document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }) }}>Explore projects <Icon name="arrow"/></a>
-        <a className="hero-link" href={`mailto:${profile.email}`}>Email me <Icon name="external" size={15}/></a></div>
+      <div className="hero-actions"><a className="primary-button" href="#projects" onClick={e => { e.preventDefault(); document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }) }}>View projects ↓</a>
+        <a className="hero-link" href={`mailto:${profile.email}`}>Get in touch <Icon name="external" size={15}/></a></div>
     </div><CodeArt/></div>
     <div className="hero-stats">
       <div><strong>{profile.years}+</strong><span>Years of experience</span></div>
       <div><strong>{String(projects.length).padStart(2, '0')}</strong><span>Featured projects</span></div>
-      <div className="availability"><span className="status-dot"/><span>{profile.availability}</span></div>
+      <div><strong>{technologyGroups.length.toString().padStart(2, '0')}</strong><span>Areas of focus</span></div>
     </div>
   </section>
 }
 function Stack() {
-  return <section id="stack" className="stack-section"><div className="section-heading compact"><div className="section-kicker"><Icon name="layers" size={15}/> TOOLKIT</div><h2>My tech stack</h2></div>
-    <div className="tech-list">{technologies.map(t => <div className="tech-chip" key={t.name} title={t.group}><span className={`tech-symbol tech-${t.name.toLowerCase().replace(/[^a-z]/g, '')}`}>{t.symbol}</span>{t.name}</div>)}</div>
+  return <section id="about" className="stack-section"><div><div className="section-kicker">02 / ABOUT & STACK</div><h2>A little about me</h2><p>{profile.about}</p></div>
+    <div className="tech-groups" id="stack">{technologyGroups.map(group => <div className="tech-group" key={group.name}>
+      <div className="group-label">{group.name}</div><div className="tech-list">{group.items.map(name => <TechIcon key={name} name={name}/>)}</div>
+    </div>)}</div>
   </section>
 }
 
@@ -120,7 +126,7 @@ function ProjectCard({ project, onPreview }: { project: Project; onPreview: (p: 
     </a>
     <div className="card-content"><div className="card-category">{project.category} <span>·</span> {project.year}</div>
       <h3>{project.name}</h3><p>{project.description}</p>
-      <div className="tags">{project.stack.map(s => <span key={s}>{s}</span>)}</div>
+      <div className="tags icon-tags">{project.stack.map(s => <TechIcon key={s} name={s}/>)}</div>
       <div className="card-actions"><button onClick={() => onPreview(project)}><Icon name="window" size={16}/> Quick preview</button>
         <a href={`#/projects/${project.id}`}>Case study <Icon name="arrow" size={16}/></a></div>
     </div>
@@ -158,17 +164,17 @@ function Preview({ project, close }: { project: Project; close: () => void }) {
 }
 function Contact() {
   return <section id="contact" className="contact-section"><div><div className="section-kicker"><Icon name="mail" size={15}/> CONTACT</div>
-    <h2>Let’s work together<span>.</span></h2><p>Have a project in mind? I’d love to hear about it.</p><p className="location"><Icon name="pin" size={15}/> {profile.location}</p></div>
+    <h2>Let’s build something<span>.</span></h2><p>Have a project in mind? Tell me what you’re working on.</p><a className="phone-link" href={`tel:${profile.phone.replace(/\s/g, '')}`}>{profile.phone}</a></div>
     <a className="primary-button" href={`mailto:${profile.email}`}>{profile.email} <Icon name="external" size={17}/></a>
   </section>
 }
 function Home() {
   const [preview, setPreview] = useState<Project | null>(null)
   const close = React.useCallback(() => setPreview(null), [])
-  return <><Header/><main className="page-wrap"><Hero/><Stack/>
-    <section id="projects" className="projects-section"><div className="section-heading"><div><div className="section-kicker"><Icon name="code" size={16}/> SELECTED WORK</div><h2>Featured projects</h2></div><span className="project-count">{String(projects.length).padStart(2, '0')} projects</span></div>
+  return <><Header/><main className="page-wrap"><Hero/>
+    <section id="projects" className="projects-section"><div className="section-heading"><div><div className="section-kicker">01 / SELECTED WORK</div><h2>Projects in practice</h2></div><span className="project-count">Selected projects and the stacks behind them.</span></div>
       <div className="project-grid">{projects.map(p => <ProjectCard key={p.id} project={p} onPreview={setPreview}/>)}</div>
-    </section><Contact/>
+    </section><Stack/><Contact/>
   </main><Footer/>{preview && <Preview project={preview} close={close}/>}</>
 }
 function Footer() {
@@ -179,7 +185,7 @@ function Detail({ project }: { project: Project }) {
   const close = React.useCallback(() => setPreview(false), [])
   return <><Header/><main className="page-wrap detail-page"><a className="back-link" href="#/"><Icon name="back"/> All projects</a>
     <div className="section-kicker">{project.category} · {project.year}</div><h1>{project.name}<span>.</span></h1><p className="detail-intro">{project.description}</p>
-    <div className="tags">{project.stack.map(s => <span key={s}>{s}</span>)}</div>
+    <div className="tags icon-tags">{project.stack.map(s => <TechIcon key={s} name={s}/>)}</div>
     <div className="detail-actions"><button className="dark-button" onClick={() => setPreview(true)}><Icon name="window"/> Quick preview</button><a className="outline-button" href={liveLink(project)} target="_blank" rel="noreferrer">Open live demo <Icon name="external"/></a></div>
     <div className={`detail-visual ${project.color}`}>
       {project.screenshot ? <img className="detail-screenshot" src={project.screenshot} alt={`${project.name} screenshot`}/> : <AppScreen project={project}/>}

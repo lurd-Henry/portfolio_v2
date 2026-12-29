@@ -16,13 +16,14 @@ export type Project = {
 
 // Replace this sample content with your own profile and project information.
 export const profile = {
-  name: 'Alex Morgan',
-  firstName: 'Alex',
-  email: 'hello@alexmorgan.dev',
-  location: 'London, UK',
+  name: 'Henry Blessing',
+  firstName: 'Henry',
+  email: 'henrywrites.b@gmail.com',
+  phone: '+234 9063736860',
   years: 5,
   availability: 'Available for work',
-  bio: 'I’m a full stack developer focused on thoughtful interfaces, reliable APIs, and the little details that make the web feel effortless.',
+  bio: 'I build web apps from interface to infrastructure, with a focus on making complex workflows simple.',
+  about: 'I’m Henry, a full-stack developer who enjoys bringing design and engineering together. I build accessible interfaces, model the data behind them, and take projects through deployment.',
 }
 
 export const projects: Project[] = [
@@ -49,15 +50,11 @@ export const projects: Project[] = [
   },
 ]
 
-export const technologies = [
-  { name: 'React', group: 'Frontend', symbol: '⚛' },
-  { name: 'TypeScript', group: 'Frontend', symbol: 'TS' },
-  { name: 'Next.js', group: 'Frontend', symbol: 'N' },
-  { name: 'Node.js', group: 'Backend', symbol: '⬡' },
-  { name: 'PHP', group: 'Backend', symbol: 'php' },
-  { name: 'PostgreSQL', group: 'Database', symbol: 'P' },
-  { name: 'MySQL', group: 'Database', symbol: 'My' },
-  { name: 'Git', group: 'Workflow', symbol: '◆' },
+export const technologyGroups = [
+  { name: 'Frontend', items: ['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Next.js', 'Vite'] },
+  { name: 'Backend & APIs', items: ['Node.js', 'Express', 'PHP', 'REST APIs'] },
+  { name: 'Databases', items: ['MySQL', 'PostgreSQL', 'MongoDB', 'Firebase'] },
+  { name: 'Cloud & tooling', items: ['AWS', 'Docker', 'Cloudinary', 'CI/CD', 'Render'] },
 ]
 
 export function liveLink(project: Project) {
