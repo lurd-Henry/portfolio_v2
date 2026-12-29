@@ -2,6 +2,7 @@ import React from 'react'
 
 // Local vector marks keep the stack usable without a CDN.
 const marks: Record<string, { color: string; shape: React.ReactNode }> = {
+  'Three.js': { color: '#dedbee', shape: <g fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M16 2L2 27h28zM16 2l2 19L2 27m16-6 12 6M16 2l-6 19 8 0 3-11M10 21l-8 6"/></g> },
   'Tailwind CSS': { color: '#38bdf8', shape: <path fill="currentColor" d="M16 5q-7 0-9 8 3-4 7-2 2 1 4 4 3 4 8 3 5-1 6-8-3 4-7 2-2-1-4-4-2-3-5-3zM7 15q-6 0-7 8 3-4 7-2 2 1 4 4 3 4 8 3 5-1 7-8-3 4-7 2-2-1-4-4-3-3-8-3z"/> },
   Prisma: { color: '#a5b4fc', shape: <><path d="M18 2L4 24l7 6 18-6z" fill="none" stroke="currentColor" strokeWidth="2.5"/><path d="M18 2l-7 28 18-6z" fill="currentColor"/></> },
   React: { color: '#61dafb', shape: <g fill="none" stroke="currentColor" strokeWidth="1.6"><ellipse cx="16" cy="16" rx="14" ry="5.3"/><ellipse cx="16" cy="16" rx="14" ry="5.3" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="14" ry="5.3" transform="rotate(120 16 16)"/><circle cx="16" cy="16" r="2.5" fill="currentColor"/></g> },

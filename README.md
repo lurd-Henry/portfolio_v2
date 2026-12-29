@@ -51,11 +51,16 @@ change the artifact path to that folder's `dist` directory.
 ## Customize
 
 Edit `src/data.ts` for profile details, experience, projects and technology
-groups. The experience count and project descriptions are sample content.
-Each project can have a `liveUrl` and `screenshot` path. Place screenshots
-in `public/` and use a relative path such as `./my-project.png`.
+groups. The experience count remains editable sample content. The four featured
+projects use live URLs and repository links from the public GitHub READMEs.
+Their landing-page screenshots are stored in `public/project-shots/`.
+Each project can have a `liveUrl`, `repoUrl`, and `screenshot` path.
+Place screenshots in `public/` and use a relative path such as
+`./project-shots/my-project.png`.
 
 Click a project image to open its live link. Quick preview opens a mini browser
 over the page, and Case study opens a dedicated view. External sites must allow
 iframe embedding for previews to work. Technology icons reveal their names on
-hover or keyboard focus.
+hover or keyboard focus. Lagos Legends currently displays its sign-in page
+in the captured thumbnail. Project screenshots can be replaced with gameplay
+captures when available.

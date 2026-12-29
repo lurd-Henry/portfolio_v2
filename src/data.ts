@@ -8,6 +8,7 @@ export type Project = {
   color: string
   /** Optional real project URL. The local interactive demo is used by default. */
   liveUrl?: string
+  repoUrl?: string
   /** Optional screenshot path, relative to public/, or a full image URL. */
   screenshot?: string
   challenge: string
@@ -28,25 +29,44 @@ export const profile = {
 
 export const projects: Project[] = [
   {
-    id: 'finflow', name: 'FinFlow', category: 'Financial dashboard', year: '2025',
-    description: 'A clear, real-time dashboard for tracking personal finances.',
-    stack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'], color: 'purple',
-    challenge: 'Make financial information approachable while keeping balances, spending trends, and recent activity easy to scan.',
-    outcome: 'A responsive dashboard with interactive date ranges, spending summaries, and a focused transaction view.',
+    id: 'moregains', name: 'Moregains Services', category: 'Microfinance platform', year: '2026',
+    description: 'A digital loan management platform connecting customers, field agents, and administrators.',
+    stack: ['React', 'Vite', 'Node.js', 'Express', 'PostgreSQL', 'Render'], color: 'green',
+    liveUrl: 'https://moregains-services.onrender.com',
+    repoUrl: 'https://github.com/lurd-Henry/moregains-services',
+    screenshot: './project-shots/moregains.png',
+    challenge: 'Bring loan applications, customer verification, agent assignments, and repayment tracking into a shared workflow.',
+    outcome: 'Dedicated customer, agent, and administration portals support loan processing, disbursement, and repayment management.',
   },
   {
-    id: 'studioform', name: 'StudioForm', category: 'Creative workspace', year: '2024',
-    description: 'A collaborative workspace for organizing creative projects.',
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Prisma'], color: 'orange',
-    challenge: 'Give creative teams a simple place to organize work across different stages of production.',
-    outcome: 'A clean project board with movable tasks and a responsive layout for small screens.',
+    id: 'kwiqeat', name: 'kwiqEat', category: 'Food delivery platform', year: '2026',
+    description: 'A Nigerian food delivery platform for restaurant discovery, ordering, and menu management.',
+    stack: ['JavaScript', 'Node.js', 'Express', 'PostgreSQL', 'Cloudinary', 'CI/CD'], color: 'orange',
+    liveUrl: 'https://kwiqeat.onrender.com',
+    repoUrl: 'https://github.com/lurd-Henry/kwiqEat',
+    screenshot: './project-shots/kwiqeat.png',
+    challenge: 'Connect customers and restaurants through a clear ordering experience with separate management tools.',
+    outcome: 'Customers can browse menus and track orders, while restaurant and admin dashboards manage platform activity.',
   },
   {
-    id: 'atlas', name: 'Atlas Market', category: 'E-commerce', year: '2024',
-    description: 'A modern storefront for independent lifestyle brands.',
-    stack: ['React', 'PHP', 'MySQL', 'CSS'], color: 'green',
-    challenge: 'Create a fast storefront that gives products room to breathe and makes browsing intuitive.',
-    outcome: 'A responsive catalog with category filters and a lightweight shopping bag.',
+    id: 'mystock', name: 'MyStock', category: 'Restaurant inventory', year: '2026',
+    description: 'Role-based restaurant inventory tracking for stock receipts, kitchen usage, and restocking.',
+    stack: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Render'], color: 'purple',
+    liveUrl: 'https://mystock-chi.vercel.app',
+    repoUrl: 'https://github.com/lurd-Henry/mystock',
+    screenshot: './project-shots/mystock.png',
+    challenge: 'Give restaurant teams a reliable view of inventory across staff roles and different stock measures.',
+    outcome: 'The workspace records stock movements and daily supplies, supports low-stock tracking, and integrates Shopify order deductions.',
+  },
+  {
+    id: 'lagos-legend', name: 'Lagos Legends', category: 'Browser-based game', year: '2026',
+    description: 'A mobile-first open-world life simulator inspired by Lagos, with vehicles, jobs, and a game economy.',
+    stack: ['JavaScript', 'Three.js', 'Node.js', 'Express', 'PostgreSQL', 'Docker'], color: 'orange',
+    liveUrl: 'https://lagos-legend.onrender.com',
+    repoUrl: 'https://github.com/lurd-Henry/Lagos_Legend',
+    screenshot: './project-shots/lagos-legend.png',
+    challenge: 'Build an interactive city experience with approachable controls and persistent player systems.',
+    outcome: 'The active project includes character customization, driving, jobs, inventory, and banking systems.',
   },
 ]
 

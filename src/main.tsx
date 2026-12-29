@@ -121,7 +121,7 @@ function AppScreen({ project, interactive = false }: { project: Project; interac
 }
 function ProjectCard({ project, onPreview }: { project: Project; onPreview: (p: Project) => void }) {
   return <article className="project-card">
-    <a className={`project-image ${project.color}`} href={liveLink(project)} target="_blank" rel="noreferrer" aria-label={`Open live ${project.name} demo in a new tab`}>
+    <a className={`project-image ${project.color}`} href={liveLink(project)} target="_blank" rel="noreferrer" aria-label={`Open ${project.name} live site in a new tab`}>
       {project.screenshot ? <img className="project-screenshot" src={project.screenshot} alt={`${project.name} screenshot`}/> : <div className="shot-window"><AppScreen project={project}/></div>}<span className="image-external"><Icon name="external" size={15}/></span>
     </a>
     <div className="card-content"><div className="card-category">{project.category} <span>·</span> {project.year}</div>
@@ -158,7 +158,7 @@ function Preview({ project, close }: { project: Project; close: () => void }) {
             })
           } catch { /* External previews may be cross-origin. */ }
         }}/>
-      <div className="preview-foot">Interactive sample · {project.category}</div>
+      <div className="preview-foot">{project.category} · If the site cannot be embedded, use the open-in-new-tab button.</div>
     </div>
   </div>
 }
@@ -186,7 +186,8 @@ function Detail({ project }: { project: Project }) {
   return <><Header/><main className="page-wrap detail-page"><a className="back-link" href="#/"><Icon name="back"/> All projects</a>
     <div className="section-kicker">{project.category} · {project.year}</div><h1>{project.name}<span>.</span></h1><p className="detail-intro">{project.description}</p>
     <div className="tags icon-tags">{project.stack.map(s => <TechIcon key={s} name={s}/>)}</div>
-    <div className="detail-actions"><button className="dark-button" onClick={() => setPreview(true)}><Icon name="window"/> Quick preview</button><a className="outline-button" href={liveLink(project)} target="_blank" rel="noreferrer">Open live demo <Icon name="external"/></a></div>
+    <div className="detail-actions"><button className="dark-button" onClick={() => setPreview(true)}><Icon name="window"/> Quick preview</button><a className="outline-button" href={liveLink(project)} target="_blank" rel="noreferrer">Open live site <Icon name="external"/></a>
+      {project.repoUrl && <a className="outline-button" href={project.repoUrl} target="_blank" rel="noreferrer">GitHub repository <Icon name="external"/></a>}</div>
     <div className={`detail-visual ${project.color}`}>
       {project.screenshot ? <img className="detail-screenshot" src={project.screenshot} alt={`${project.name} screenshot`}/> : <AppScreen project={project}/>}
     </div>
