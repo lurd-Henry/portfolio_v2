@@ -21,7 +21,7 @@ export const profile = {
   firstName: 'Henry',
   email: 'henrywrites.b@gmail.com',
   phone: '+234 9063736860',
-  years: 5,
+  years: 6,
   availability: 'Available for work',
   bio: 'I build web apps from interface to infrastructure, with a focus on making complex workflows simple.',
   about: 'I’m Henry, a full-stack developer who enjoys bringing design and engineering together. I build accessible interfaces, model the data behind them, and take projects through deployment.',
